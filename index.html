@@ -188,7 +188,14 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
         }
 
         function initDates() {
-            const stored = localStorage.getItem('fmw_dates_raw');
+            let stored = localStorage.getItem('fmw_dates_raw');
+            if (stored && !stored.includes('2027') && DEFAULT_DATES_TEXT.includes('2027')) {
+                const idx2027 = DEFAULT_DATES_TEXT.indexOf('🗓2027🗓');
+                if (idx2027 !== -1) {
+                    stored = stored.trim() + '\n' + DEFAULT_DATES_TEXT.slice(idx2027);
+                    localStorage.setItem('fmw_dates_raw', stored);
+                }
+            }
             FMW_RANGES = parseDatesText(stored || DEFAULT_DATES_TEXT);
             if (FMW_RANGES.length === 0) FMW_RANGES = parseDatesText(DEFAULT_DATES_TEXT);
         }
@@ -236,8 +243,8 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
 
         const ART_PURE_BODY = `We are always looking for great art and we'd love to see what you can do! Art volunteering is very freeform and flexible!\n\nWe like to let artists be artists, so YOU choose what you'd like to create and where! Staff will support with supplies and help, but YOU set your project and schedule! (Just make sure you get it done before you go, and leave your @tag so people can follow you!)\n\nHaad Rin is VERY quiet between Full Moon Weeks, so, while staff and a few guests and volunteers will be around, NO babysitting or regulating. You are on your own to explore the island(s) and work when you please. We don't care if it's 4am each night, or make a mural in 3 days and take a week off... Just leave us with something beautiful!`;
         const ART_HYBRID_CLAUSE = `BUT, your stay includes Full Moon Week dates. During that time there's NO time for art and if you stay with us, you'll be doing hostel & party work for those 5 or 6 days. \n\nIf you DO NOT want to do that, please let us know and change your dates to NOT include these dates:\n\n${getCalendarText('simple')}\n\nIf you DO want to join in the Full Moon Week volunteering, we'll include all the details below:\n\n`;
-        const STANDARD_TASKS_BODY = `------------------------------------\n🎉 WHO WE ARE, WHAT WE DO! 🎉\n------------------------------------\n💦WET Pool Party💦 is the biggest PRE-PARTY & HOSTEL at Full Moon Week (FMW). We are organized chaos, so we look for 🚨HARDWORKING, SELF-MOTIVATED, FLEXIBLE, RELIABLE, and PROACTIVE volunteers🚨 to engage our guests and bring in partiers to build the best vibes! Your tasks include:\n\n🏃 Runner: ENGAGE guests while ACCURATELY bringing them to rooms\n📢 Promotion: INVITE guest & outsiders (ONLINE too!) to join our party\n🎱 Games: run TOURNAMENTS and share promos so guests have FUN\n📸 Social Media: make IG & TIKTOK content, get others to TAG us, be ACTIVE in chats.\n🍺 Bars: Help our bartenders (no skills needed).\n\nWe require just 🗓5 LONG DAYS of work PER MONTH🗓 - 95% free time as long as you want before & after. It's very quiet in town between Full Moons, but you can chill or explore the islands. We're not gonna babysit or give you busywork; just be active in the staff chat.\n\nINCLUDED: \n🛏 Dorm bed\n🍹 Free & discount booze during parties\n🎉 Party guestlists\n🛵 Motorbike to promote (only occasionally)\n\nNOT INCLUDED: \n🍚 Restaurant/meals (you can use the staff kitchen RESPECTFULLY)\n🏨 Private rooms (can discount one outside FMW)\n\n😍 If this sounds like you are a match for what we do and what we require, we'd love to have you with us! 😍`;
-        const SOCIAL_TASKS_BODY = `------------------------------------\n🎉 WHO WE ARE, WHAT WE DO! 🎉\n------------------------------------\n💦WET Pool Party💦 is the biggest PRE-PARTY & HOSTEL at Full Moon Week (FMW). We are organized chaos, so we look for 🚨HARDWORKING, SELF-MOTIVATED, FLEXIBLE, RELIABLE, and PROACTIVE volunteers🚨 to engage our guests and bring in partiers to build the best vibes! Here are the job tasks:\n\n----------------------------------\n💬 GROUPS & CHATS 💬\n----------------------------------\n🎉 Online promotion is VITAL - the MORE people recommending WET (Hostel & Parties), the bigger and better our party is! We are the #1 preparty for major events and our 🎟Discount Ticket Packages are the best deal. Plus we do nightly group meetups with 🥃free shots, so if people know about it, they will join!\n\n💬 We'll send you a list of groups to join and be active in. If you know others - especially for different demographics (like German, LGBTQ, Solo Travel, etc) - please share!\n\nPeople are posting everywhere asking advice about parties, tickets, meetups, hostels, etc. and we want to be a helpful source of info that favors WET, not just an annoying ad spammer! Volunteers need to check groups & chats daily to answer questions (or ask/tag me if you don't know) and recommend WET to everyone and build hype!\n\n--------------------------------------\n💬 INSTAGRAM & TIKTOK 💬\n--------------------------------------\n📸 Between Full Moons, post IG stories AND Feed/Reel posts several times a week. (Without organic content, it's just a wall of event flyers!) During Full Moon Week we want to post TONS of content.\n✂ Edit content for now & future. We have a content archive you can use & we need you to leave us with more content for it.\n📂Between Full Moons, spend some time organizing that content archive.\n📤 Send us raw content before you leave for future use.\n#️⃣ Get others to tag us (free shot - you can join them too!) & tag them in our posts! Also ask for a review on Google and TripAdvisor for more free shots!\n\n----------------------------------\n📢 GROUND PROMO 📢\n----------------------------------\n👀We ask you to be our eyes & ears making sure volunteer promo shifts are out engaging with guests all day. The WET group chats are useful for this - volunteers send pics out promoting; games shifts post to gather tournament players; and all volunteers need to be checking their phones regularly to be active in our work chat and promoting in groups/chats.\n\nOur Promotion Volunteer checks hourly that promo & games are active, reminding them to post activity announcements. Any creative input to improve is always welcome too!\n\n💬 Online, having multiple people engaging regularly and mentioning WET occasionally ("Anyone at WET?" "Yeah, I'm here now, it's fun!" "I'm going there at 8pm, anyone wanna join?") REALLY encourages people to visit us. We KNOW people love WET once they come - they just need to be invited!\n\n-----------------------------\n🎱🎫 VARIETY 🎫🎱\n-----------------------------\nWe also try to give our social media volunteers a few other shifts, just for a little variety!\n\n🏃 Runner: ENGAGE guests while ACCURATELY bringing them to rooms\n📢 Promotion: INVITE guest & outsiders (ONLINE too!) to join our party\n🎱 Games: run TOURNAMENTS and share promos so guests have FUN\n🍺 Bars: Help our bartenders (no skills needed).\n🛏 Floater: literally just BE THERE and ready to help`;
+        const STANDARD_TASKS_BODY = `------------------------------------\n🎉 WHO WE ARE, WHAT WE DO! 🎉\n------------------------------------\n💦WET Pool Party💦 is the biggest PRE-PARTY & HOSTEL at Full Moon Week (FMW). We have expanded to include SWIMS: a Social Beach Resort where we bring our guests for Sunset parties and then bring them back to WET for the wild partying. (We also have a new party hostel in Koh Samui - let us know if you'd be interested in spending time there, helping the social atmosphere and pub crawls!) We are organized chaos, so we look for 🚨HARDWORKING, SELF-MOTIVATED, FLEXIBLE, RELIABLE, and PROACTIVE volunteers🚨 to engage our guests and bring in partiers to build the best vibes! Your tasks include:\n\n🏃 Runner: ENGAGE guests while ACCURATELY bringing them to rooms\n📢 Promotion: INVITE guest & outsiders (ONLINE too!) to join our party\n🎱 Games: run TOURNAMENTS and share promos so guests have FUN\n📸 Social Media: make IG & TIKTOK content, get others to TAG us, be ACTIVE in chats.\n🍺 Bars: Help our bartenders (no skills needed).\n\nWe require just 🗓5 LONG DAYS of work PER MONTH🗓 - 95% free time as long as you want before & after. It's very quiet in town between Full Moons, but you can chill or explore the islands. We're not gonna babysit or give you busywork; just be active in the staff chat.\n\nINCLUDED: \n🛏 Dorm bed\n🍹 Free & discount booze during parties\n🎉 Party guestlists\n🛵 Motorbike to promote (only occasionally)\n\nNOT INCLUDED: \n🍚 Restaurant/meals (you can use the staff kitchen RESPECTFULLY)\n🏨 Private rooms (can discount one outside FMW)\n\n😍 If this sounds like you are a match for what we do and what we require, we'd love to have you with us! 😍`;
+        const SOCIAL_TASKS_BODY = `------------------------------------\n🎉 WHO WE ARE, WHAT WE DO! 🎉\n------------------------------------\n💦WET Pool Party💦 is the biggest PRE-PARTY & HOSTEL at Full Moon Week (FMW). We have expanded to include SWIMS: a Social Beach Resort where we bring our guests for Sunset parties and then bring them back to WET for the wild partying. (We also have a new party hostel in Koh Samui - let us know if you'd be interested in spending time there, helping the social atmosphere and pub crawls!) We are organized chaos, so we look for 🚨HARDWORKING, SELF-MOTIVATED, FLEXIBLE, RELIABLE, and PROACTIVE volunteers🚨 to engage our guests and bring in partiers to build the best vibes! Here are the job tasks:\n\n----------------------------------\n💬 GROUPS & CHATS 💬\n----------------------------------\n🎉 Online promotion is VITAL - the MORE people recommending WET (Hostel & Parties), the bigger and better our party is! We are the #1 preparty for major events and our 🎟Discount Ticket Packages are the best deal. Plus we do nightly group meetups with 🥃free shots, so if people know about it, they will join!\n\n💬 We'll send you a list of groups to join and be active in. If you know others - especially for different demographics (like German, LGBTQ, Solo Travel, etc) - please share!\n\nPeople are posting everywhere asking advice about parties, tickets, meetups, hostels, etc. and we want to be a helpful source of info that favors WET, not just an annoying ad spammer! Volunteers need to check groups & chats daily to answer questions (or ask/tag me if you don't know) and recommend WET to everyone and build hype!\n\n--------------------------------------\n💬 INSTAGRAM & TIKTOK 💬\n--------------------------------------\n📸 Between Full Moons, post IG stories AND Feed/Reel posts several times a week. (Without organic content, it's just a wall of event flyers!) During Full Moon Week we want to post TONS of content.\n✂ Edit content for now & future. We have a content archive you can use & we need you to leave us with more content for it.\n📂Between Full Moons, spend some time organizing that content archive.\n📤 Send us raw content before you leave for future use.\n#️⃣ Get others to tag us (free shot - you can join them too!) & tag them in our posts! Also ask for a review on Google and TripAdvisor for more free shots!\n\n----------------------------------\n📢 GROUND PROMO 📢\n----------------------------------\n👀We ask you to be our eyes & ears making sure volunteer promo shifts are out engaging with guests all day. The WET group chats are useful for this - volunteers send pics out promoting; games shifts post to gather tournament players; and all volunteers need to be checking their phones regularly to be active in our work chat and promoting in groups/chats.\n\nOur Promotion Volunteer checks hourly that promo & games are active, reminding them to post activity announcements. Any creative input to improve is always welcome too!\n\n💬 Online, having multiple people engaging regularly and mentioning WET occasionally ("Anyone at WET?" "Yeah, I'm here now, it's fun!" "I'm going there at 8pm, anyone wanna join?") REALLY encourages people to visit us. We KNOW people love WET once they come - they just need to be invited!\n\n-----------------------------\n🎱🎫 VARIETY 🎫🎱\n-----------------------------\nWe also try to give our social media volunteers a few other shifts, just for a little variety!\n\n🏃 Runner: ENGAGE guests while ACCURATELY bringing them to rooms\n📢 Promotion: INVITE guest & outsiders (ONLINE too!) to join our party\n🎱 Games: run TOURNAMENTS and share promos so guests have FUN\n🍺 Bars: Help our bartenders (no skills needed).\n🛏 Floater: literally just BE THERE and ready to help`;
         
         const BUMMER_FULL = `------------------------------------\n🚨THE BUMMER STUFF🚨\n------------------------------------\nTo avoid flakes, we require a deposit and bookings (about 3500 baht, fully REFUNDABLE). This shows commitment & gives you the guest experience (including guest chats). On confirmation, we'll send you simple links to follow.\n\nNo-show/last-minute cancellation or repeatedly not doing shifts/tasks will affect refunds (this is very rare), but otherwise all will be FULLY REFUNDED.\n\n🚨IF you are NOT OK with this, we are not a match for hosting you.`;
         const BUMMER_LIGHT = `------------------------------------\n🚨THE BUMMER STUFF🚨\n------------------------------------\nWhile we normally require a deposit, for stays outside of Full Moon Week we just ask you to make 2 small bookings (1-night Hostelworld + 1-night BDC). This confirms your commitment and lets you join the guest chats.\n\nBoth will be FULLY REFUNDED at the end of your stay from reception, unless you no-show or don't make art! (Or for SWIMS, unless you don't do daily light activities!)\n\n🚨IF you are NOT ok with this, please let us know right away.`;
@@ -246,8 +253,7 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
             const isSwims = property === 'swims';
             const propName = isSwims ? "resort" : "hostel & parties";
             const targetWord = isSwims ? "SWIMS" : "WET";
-            const extraSocial = isSwims ? "\nhttps://instagram.com/SWIMSResort" : "\nhttps://instagram.com/WETHostel";
-            return `------------------------------------\n💬 GROUPS & CHATS 💬\n------------------------------------\n⭐Even if you don't join us, these are great resources!⭐\n\nPromoting is a big part of your job. Help us spread the word about our ${propName} online too! NEVER hard promote, we just mention ${targetWord} when it's relevant.\n\n== REQUIRED TO JOIN AND BE ACTIVE IN: ==\nHOSTELWORLD CHAT: join on the app with your booking.\n\nINSTAGRAM: https://tinyurl.com/FMPIGChat\n\nWHATSAPP: https://tinyurl.com/FMPSiteChat & https://tinyurl.com/FullMoonChat\n\n== FOLLOW OUR SOCIALS: ==\nhttps://www.tiktok.com/@wetpoolparty\nhttps://instagram.com/WETPoolParty${extraSocial}\nhttps://instagram.com/FullMoonWeek\nhttps://instagram.com/FullMoonParty.Thailand\n\n🔗 MORE RESOURCES: 🔗\nhttps://www.wildandwandering.com/links#h.3ocvvd04j9x - tons of travel chats!\n\nWhen you confirm, we will provide more useful social media & travel links too! Let us know if you'd like to join us!`;
+            return `------------------------------------\n💬 GROUPS & CHATS 💬\n------------------------------------\n⭐Even if you don't join us, these are great resources!⭐\n\nPromoting is a big part of your job. Help us spread the word about our ${propName} online too! NEVER hard promote, we just mention ${targetWord} when it's relevant.\n\n== REQUIRED TO JOIN AND BE ACTIVE IN: ==\nHOSTELWORLD CHAT: join on the app with your booking.\n\nNOMADTABLE: join the app and create events to invite people to join our parties!\n\nINSTAGRAM: https://tinyurl.com/FMPIGChat\n\nWHATSAPP: https://tinyurl.com/FMPSiteChat\n\nREDDIT: https://www.reddit.com/r/Phangan/\n     https://www.reddit.com/r/fullmoonpartythailand/\n     https://www.reddit.com/r/ThailandTourism/\n\n== FOLLOW OUR SOCIALS: ==\nhttps://www.tiktok.com/@wetpoolparty\nhttps://instagram.com/WETPoolParty\nhttps://instagram.com/WETHostel\nhttps://instagram.com/SWIMSResort\nhttps://instagram.com/LOUDHostel\nhttps://instagram.com/SamuiBarCrawl\nhttps://instagram.com/FullMoonWeek\nhttps://instagram.com/FullMoonParty.Thailand\n\n🔗 MORE RESOURCES: 🔗\nhttps://www.wildandwandering.com/links#h.3ocvvd04j9x - tons of travel chats!\n\nWhen you confirm, we will provide more useful social media & travel links too! Let us know if you'd like to join us!`;
         }
 
         const DATE_EXPLAIN_HEADER = `📍DAY 1: Latest Arrival Date\n😴 DAY 2: Relax, Possible Light Promo\n📅 DAY 3: Schedule Created, Possible Light Promo\n📋 DAY 4: Training, Possible Light Promo\n🎉 DAYS 5&6: Work Shifts for 24-Hour Parties\n🌕 DAY 7: Full Moon Party, Work Shifts\n🎉 DAYS 8&9: Work Shifts for 24-Hour Parties\n🩹 DAY 10: Recovery Day, Final Tasks\n👋 DAY 11: Earliest Departure Date\n\n`;
@@ -262,13 +268,20 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
             const match = s.match(/([a-zA-Z]{3})|(\d{4})|(\d{1,2})/g);
             if (!match) return null;
             
-            let m="", d="", y=new Date().getFullYear().toString();
+            const now = new Date();
+            let m="", d="", y="", hasExplicitYear = false;
             match.forEach(part => {
                 const cap = part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
                 if (months[cap]) m = months[cap];
-                else if (part.length === 4 && /^\d{4}$/.test(part)) y = part;
+                else if (part.length === 4 && /^\d{4}$/.test(part)) { y = part; hasExplicitYear = true; }
                 else if (part.length <= 2 && /^\d{1,2}$/.test(part) && !d) d = part.padStart(2, '0');
             });
+
+            if (!hasExplicitYear) {
+                const curYear = now.getFullYear();
+                const curMonth = now.getMonth() + 1;
+                y = (curMonth >= 10 && m && parseInt(m, 10) <= 6) ? (curYear + 1).toString() : curYear.toString();
+            }
             
             return (m && d && y) ? `${y}-${m}-${d}` : null;
         }
@@ -389,7 +402,7 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
             if (!startISO || !endISO) return { arrivalBad, departureBad, noFullMoon: true, hasArtWindow };
 
             const todayISO = getLocalDateString(new Date());
-            const activeRanges = FMW_RANGES.filter(r => r.start >= todayISO);
+            const activeRanges = FMW_RANGES.filter(r => r.end >= todayISO);
             
             activeRanges.forEach(range => {
                 if (startISO <= range.end && endISO >= range.start) {
@@ -689,13 +702,17 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
                 calculatedNights = parseInt(nightsMatch[1]) || 1;
             }
 
-            let year = 2026;
+            const now = new Date();
+            let year = now.getFullYear();
             const yrMatch = cleanTextForParsing.match(/\b(202\d)\b/);
-            if (yrMatch) year = parseInt(yrMatch[1]);
+            if (yrMatch) {
+                year = parseInt(yrMatch[1]);
+            } else if (now.getMonth() >= 9 && /^(?:Jan|Feb|Mar|Apr|May|Jun)/i.test(checkinStr.trim())) {
+                year += 1;
+            }
 
             let checkinISOStr = convertToISO(checkinStr ? `${checkinStr} ${year}` : "");
             let checkoutISOStr = convertToISO(checkoutStr ? `${checkoutStr} ${year}` : "");
-
             if (checkinISOStr && calculatedNights) {
                 const ci = new Date(checkinISOStr + 'T12:00:00');
                 ci.setDate(ci.getDate() + calculatedNights);
@@ -759,7 +776,17 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
             };
         }
 
-        function updateVol(field, val) { volState[field] = val; renderResults(); }
+        function updateVol(field, val) {
+            volState[field] = val;
+            if (field === 'name') {
+                const ta = document.getElementById('vol-response-text');
+                if (ta) {
+                    ta.value = viewMode === 'vol-confirm' ? generateVolConfirmResponse() : (viewMode === 'vol-followup' ? generateVolFollowupResponse() : generateVolResponse());
+                }
+                return;
+            }
+            renderResults();
+        }
 
         function generateVolResponse() {
             const { name, role, property, arrivalBad, departureBad, noFullMoon, hasArtWindow, dateOverride, unablePreapprove, fullyBooked, discountStay } = volState;
@@ -864,7 +891,7 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
 
             if (noFullMoon && !dateOverride && role !== 'art') {
                 const body = (role === 'social') ? SOCIAL_TASKS_BODY : STANDARD_TASKS_BODY;
-                return `${hi} thanks for your request, but you've chosen dates that don't include a Full Moon Week period, which we can'作战 accommodate.\n\n${DATE_EXPLAIN_HEADER}${getCalendarText('detailed')}\n\nJust in case, we'll send you full details of what we do and expect. If you feel you'd be a good fit, we'd be happy to host you! 😍\n\n${body}\n\n${BUMMER_FULL}\n\n${getFooterLinks('wet')}`;
+                return `${hi} thanks for your request, but you've chosen dates that don't include a Full Moon Week period, which we can't accommodate.\n\n${DATE_EXPLAIN_HEADER}${getCalendarText('detailed')}\n\nJust in case, we'll send you full details of what we do and expect. If you feel you'd be a good fit, we'd be happy to host you! 😍\n\n${body}\n\n${BUMMER_FULL}\n\n${getFooterLinks('wet')}`;
             }
 
             const body = (role === 'social') ? SOCIAL_TASKS_BODY : STANDARD_TASKS_BODY;
@@ -917,7 +944,7 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
                 ? "Remember, EVERYTHING will be REFUNDED at the end of your stay as long as you completed your project/activities." 
                 : "Remember, EVERYTHING will be REFUNDED after Full Moon Week (bookings in cash, deposit reversed to your card) as long as you show up and do your shifts. Repeatedly not doing shifts can result in penalties.";
 
-            return `${hi} we haven't received your bookings and/or deposit yet for your upcoming stay. Please note that without completing these steps, your hosting IS NOT guaranteed and you risk the chance of being turned away.\n\n------------------\nCONFIRMING\n------------------\nAs explained, your stay isn't guaranteed until the following is completed:\n\n${confirmingBlock}\n\n🚨🚨 In each booking, add the letter V after your last name, so we can identify you as a volunteer, i.e. "Bob Smith V". (DO NOT write that you a volunteer in the notes - remember it's not allowed in Thailand!) 🚨🚨\n\n${refundClause}\n\n💬 The Hostelworld app has group chats for guests ONLY. With your booking, you can mention the main WhatsApp and IG group chats, tell people to party with us, and answer questions about Full Moon (ask if you don't know!)\n\n---------\nCHATS\n---------\nYou MUST be active on these 4 groups:\n\n💬 https://tinyurl.com/WETVol - Volunteer Chat (any questions/problems, pics showing your work, guestlist requests, sharing content for social media)\n💬 https://tinyurl.com/WETChat - Guest Chat (share fun pics/videos, announce activities, invite guests to come participate)\n💬 https://tinyurl.com/FMPChat &\n💬 https://tinyurl.com/FMPSiteChat - The admins of both are friends but never directly advertise, just organically mention us and invite people to join\n\nYou should already be following our socials:\nhttps://www.tiktok.com/@wetpoolparty\nhttps://Instagram.com/WetPoolParty\nhttps://Instagram.com/WetHostel\nhttps://Instagram.com/SWIMSResort\nhttps://Instagram.com/FullMoonWeek\nhttps://Instagram.com/FullMoonParty.Thailand\n\n---------\nPlease complete your confirmation steps ASAP to guarantee your spot with us!`;
+            return `${hi} we haven't received your bookings and/or deposit yet for your upcoming stay. Please note that without completing these steps, your hosting IS NOT guaranteed and you risk the chance of being turned away.\n\n------------------\nCONFIRMING\n------------------\nAs explained, your stay isn't guaranteed until the following is completed:\n\n${confirmingBlock}\n\n🚨🚨 In each booking, add the letter V after your last name, so we can identify you as a volunteer, i.e. "Bob Smith V". (DO NOT write that you a volunteer in the notes - remember it's not allowed in Thailand!) 🚨🚨\n\n${refundClause}\n\n💬 The Hostelworld app has group chats for guests ONLY. With your booking, you can mention the main WhatsApp and IG group chats, tell people to party at WET, and answer questions about Full Moon (ask if you don't know!)\n\n---------\nCHATS\n---------\nYou MUST be active on these 4 groups (but please check all the groups we sent you in our previous message):\n\n💬 https://tinyurl.com/WETVol - Volunteer Chat (any questions/problems, pics showing your work, guestlist requests, sharing content for social media)\n💬 https://tinyurl.com/WETChat - Guest Chat (share fun pics/videos, announce activities, invite guests to come participate)\n💬 https://tinyurl.com/FMPChat &\n💬 https://tinyurl.com/FMPSiteChat - The admins of both are friends but never directly advertise, just organically mention WET and invite people to join\n\nYou should already be following our socials - tag us in your posts and we can give you posting access too.\nhttps://www.tiktok.com/@wetpoolparty\nhttps://Instagram.com/WetPoolParty\nhttps://Instagram.com/WetHostel\nhttps://Instagram.com/SWIMSResort\nhttps://Instagram.com/LOUDHostel\nhttps://Instagram.com/SamuiBarCrawl\nhttps://Instagram.com/FullMoonWeek\nhttps://Instagram.com/FullMoonParty.Thailand\n\n---------\nPlease complete your confirmation steps ASAP to guarantee your spot with us!`;
         }
 
         function updateQuote(field, val) { quoteState[field] = field === 'guestName' ? val : (parseFloat(val) || 0); renderResults(); }
@@ -1050,18 +1077,18 @@ DECEMBER & NEW YEAR'S EVE (25Dec-4Jan) - 📍25Dec 🎉29Dec-2Jan 👋4Jan`;
                 <div class="flex-1 p-2 flex flex-col gap-2">
                     <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-200">
                         <div class="flex justify-between items-start mb-2">
-                            <div>
-                                <span class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Applicant</span>
-                                <div class="flex items-center gap-2 mt-0.5">
-                                    <span class="text-sm font-bold text-slate-800">${volState.name || 'Hi,'}</span>
+                            <div class="flex-1 pr-2">
+                                <span class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Applicant (Manual / Parsed)</span>
+                                <div class="flex flex-wrap items-center gap-2 mt-1">
+                                    <input type="text" value="${volState.name.replace(/"/g, '&quot;')}" oninput="updateVol('name', this.value)" placeholder="Enter Name..." class="text-xs px-2 py-1 border border-indigo-200 rounded font-bold text-slate-800 bg-white w-36 focus:outline-none focus:border-indigo-400">
                                     <div class="flex bg-white rounded border border-indigo-200 overflow-hidden shadow-sm">
-                                        <button onclick="updateVol('role', 'standard')" class="px-2 py-0.5 text-[9px] font-black tracking-widest transition-colors ${volState.role === 'standard' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">STD</button>
-                                        <button onclick="updateVol('role', 'social')" class="px-2 py-0.5 text-[9px] font-black tracking-widest border-l border-indigo-200 transition-colors ${volState.role === 'social' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">SOC</button>
-                                        <button onclick="updateVol('role', 'art')" class="px-2 py-0.5 text-[9px] font-black tracking-widest border-l border-indigo-200 transition-colors ${volState.role === 'art' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">ART</button>
+                                        <button onclick="updateVol('role', 'standard')" class="px-2 py-1 text-[9px] font-black tracking-widest transition-colors ${volState.role === 'standard' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">STD</button>
+                                        <button onclick="updateVol('role', 'social')" class="px-2 py-1 text-[9px] font-black tracking-widest border-l border-indigo-200 transition-colors ${volState.role === 'social' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">SOC</button>
+                                        <button onclick="updateVol('role', 'art')" class="px-2 py-1 text-[9px] font-black tracking-widest border-l border-indigo-200 transition-colors ${volState.role === 'art' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">ART</button>
                                     </div>
-                                    <div class="flex bg-white rounded border border-indigo-200 overflow-hidden shadow-sm ml-1">
-                                        <button onclick="updateVol('property', 'wet')" class="px-2 py-0.5 text-[9px] font-black tracking-widest transition-colors ${volState.property === 'wet' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">WET</button>
-                                        <button onclick="updateVol('property', 'swims')" class="px-2 py-0.5 text-[9px] font-black tracking-widest border-l border-indigo-200 transition-colors ${volState.property === 'swims' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">SWIMS</button>
+                                    <div class="flex bg-white rounded border border-indigo-200 overflow-hidden shadow-sm">
+                                        <button onclick="updateVol('property', 'wet')" class="px-2 py-1 text-[9px] font-black tracking-widest transition-colors ${volState.property === 'wet' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">WET</button>
+                                        <button onclick="updateVol('property', 'swims')" class="px-2 py-1 text-[9px] font-black tracking-widest border-l border-indigo-200 transition-colors ${volState.property === 'swims' ? 'bg-indigo-500 text-white' : 'text-slate-500 hover:bg-slate-50'}">SWIMS</button>
                                     </div>
                                 </div>
                             </div>
